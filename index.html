@@ -1,10 +1,7 @@
 <!--
-  HOW TO ADD YOUR REEL VIDEO:
-  1. Export your reel as an .mp4 file.
-  2. Put it in the SAME folder as this HTML file.
-  3. Rename it to: your-reel-video.mp4
-     (or change the src="your-reel-video.mp4" below to match your filename)
-  That's it — the phone frame will play it automatically.
+  This page embeds your actual Instagram reel directly:
+  https://www.instagram.com/reel/DaaE5KyPuQB/
+  No video file needed — Instagram's own embed script pulls it in live.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -143,104 +140,23 @@
     justify-content:center;
     padding-top: 5vh;
   }
-  .reel-frame{
+  .reel-embed-frame{
     position:relative;
-    width: min(320px, 82vw);
-    aspect-ratio: 9 / 16;
-    border-radius: 34px;
+    width: min(400px, 90vw);
+    padding: 14px;
+    border-radius: 28px;
     background: linear-gradient(160deg, var(--wine-deep), var(--plum));
-    border: 6px solid rgba(251,244,238,0.14);
+    border: 1px solid rgba(216,178,106,0.25);
     box-shadow:
       0 30px 60px -20px rgba(0,0,0,0.55),
-      0 0 0 1px rgba(216,178,106,0.15),
+      0 0 0 1px rgba(216,178,106,0.12),
       0 0 80px rgba(216,178,106,0.08);
-    overflow:hidden;
   }
-  .reel-frame video{
-    width:100%;
-    height:100%;
-    object-fit: cover;
-    display:block;
-    background: var(--plum);
+  .reel-embed-frame iframe{
+    border-radius: 16px !important;
   }
-  .reel-chrome-top{
-    position:absolute;
-    top:14px; left:0; right:0;
-    text-align:center;
-    font-family:'Jost', sans-serif;
-    font-size:0.72rem;
-    letter-spacing:0.24em;
-    text-transform:uppercase;
-    color: rgba(251,244,238,0.75);
-    z-index:3;
-    pointer-events:none;
-  }
-  .reel-side-icons{
-    position:absolute;
-    right:12px;
-    bottom:70px;
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-    align-items:center;
-    z-index:3;
-    pointer-events:none;
-  }
-  .reel-side-icons svg{
-    width:22px; height:22px;
-    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
-  }
-  .reel-caption{
-    position:absolute;
-    left:16px; right:52px; bottom:20px;
-    z-index:3;
-    font-size:0.82rem;
-    color: rgba(251,244,238,0.88);
-    pointer-events:none;
-    line-height:1.4;
-  }
-  .reel-caption b{ color: var(--gold-soft); font-weight:500; }
-
-  .reel-placeholder{
-    position:absolute;
-    inset:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    gap:0.9rem;
-    padding: 2rem;
-    background:
-      radial-gradient(circle at 50% 38%, rgba(216,178,106,0.16), transparent 55%),
-      linear-gradient(160deg, var(--wine-deep), var(--plum));
-    transition: opacity 0.5s ease;
-    z-index:4;
-  }
-  .reel-placeholder.hidden{ opacity:0; pointer-events:none; }
-  .play-icon{
-    width:56px; height:56px;
-    border-radius:50%;
-    border: 1.5px solid rgba(216,178,106,0.55);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .play-icon svg{ width:20px; height:20px; margin-left:3px; }
-  .reel-placeholder p{
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    font-size:1.3rem;
-    margin:0;
-    color: var(--blush-soft);
-  }
-  .reel-placeholder span{
-    font-size:0.78rem;
-    color: rgba(251,244,238,0.55);
-    max-width: 220px;
-    line-height:1.5;
-  }
-  .reel-placeholder code{
-    color: var(--gold-soft);
-    font-style:normal;
+  .reel-embed-frame blockquote.instagram-media{
+    margin: 0 auto !important;
   }
 
   /* ---------- Divider ---------- */
@@ -348,26 +264,13 @@
   </p>
 
   <div class="reel-wrap">
-    <div class="reel-frame">
-      <div class="reel-chrome-top">Reel</div>
-      <video class="reel-video" id="reelVideo" playsinline controls preload="metadata">
-        <source src="your-reel-video.mp4" type="video/mp4">
-      </video>
-
-      <div class="reel-placeholder" id="reelPlaceholder">
-        <div class="play-icon">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4L20 12L6 20V4Z" fill="#FBF4EE"/></svg>
+    <div class="reel-embed-frame">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DaaE5KyPuQB/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; margin:0 auto; max-width:400px; min-width:280px; padding:0; width:100%;">
+        <div style="padding:24px; text-align:center;">
+          <a href="https://www.instagram.com/reel/DaaE5KyPuQB/" style="color:#4a1930; text-decoration:none;" target="_blank" rel="noopener">View this reel on Instagram</a>
         </div>
-        <p>Your reel goes here</p>
-        <span>Add a video file named <code>your-reel-video.mp4</code> next to this page and it'll play right in this frame.</span>
-      </div>
-
-      <div class="reel-side-icons">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF4EE" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.3.9-1.6 2.9-2.6 4.9-2.3C19 4.5 20.6 8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF4EE" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4A9 9 0 013 20l1.3-4.3A8.4 8.4 0 1121 11.5z"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF4EE" stroke-width="1.6"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>
-      </div>
-      <div class="reel-caption"><b>you</b> — this made 200k people stop scrolling 🌸</div>
+      </blockquote>
+      <script async src="//www.instagram.com/embed.js"></script>
     </div>
   </div>
 </section>
@@ -585,14 +488,7 @@
     }
   })();
 
-  // Reel placeholder handling
-  (function(){
-    const video = document.getElementById('reelVideo');
-    const placeholder = document.getElementById('reelPlaceholder');
-    video.addEventListener('loadeddata', () => placeholder.classList.add('hidden'));
-    video.addEventListener('playing', () => placeholder.classList.add('hidden'));
-    video.addEventListener('error', () => placeholder.classList.remove('hidden'), true);
-  })();
+
 </script>
 
 </body>
